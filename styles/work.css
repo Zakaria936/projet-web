@@ -1,0 +1,178 @@
+.service_background{
+    background-image: url("../background-images/Forest.png");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    width: 100%;
+    padding: 60px 0;
+}
+
+.work {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px 80px;
+    box-sizing: border-box;
+}
+
+.service_background .main-title {
+    font-size: 2rem;
+    font-weight: var(--font-bold);
+    text-transform: capitalize;
+    display: inline;
+    padding-left: 20px;
+}
+
+/* LEFT SIDE */
+.work-left {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Cards container */
+.work_cards {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+/* Individual card */
+.work .card3 {
+    width: 250px;
+    border-radius: 8px;
+    background: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    overflow: hidden;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.work .card3:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+
+/* RIGHT SIDE */
+.work-right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+/* Individual card */
+.work .card3 {
+    width: 290px;  /* bigger */
+    min-height: 340px;
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 12px;
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.4);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+
+/* Image area */
+.work .card3 .image {
+    width: 100%;
+    height: 160px; /* bigger */
+    background: linear-gradient(135deg, #dddddd, #bfbfbf);
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+.work .card3 .image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Content text */
+.work .card3 .content {
+    padding: 18px 16px;
+}
+
+.work .card3 h3 {
+    margin: 0 0 8px 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #111;
+}
+
+.work .card3 p {
+    font-size: 0.95rem;
+    line-height: 1.35;
+    opacity: 0.75;
+    margin: 0;
+}
+
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+
+  .service_background {
+      padding: 20px 2%;
+  }
+
+  .service_background .main-title {
+      font-size: 1.6rem;
+      margin-bottom: 15px;
+  }
+
+  .work {
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+      padding: 10px 0;
+  }
+
+  .work_cards {
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      align-items: center;
+  }
+
+  .work .card3 {
+      width: 80%;
+      min-height: auto;
+  }
+
+  .work .card3 .image {
+      height: 160px;
+  }
+
+  .work .card3 .content {
+      padding: 10px 8px;
+  }
+
+  .work .card3 h3 {
+      font-size: 0.95rem;
+  }
+
+  .work .card3 p {
+      font-size: 0.8rem;
+  }
+
+  .work-right .button {
+      width: 100%;
+      text-align: center;
+      padding: 10px 5px;
+      font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .work .card3 {
+      width: 100%;
+  }
+  .work .card3 .image {
+      height: 140px;
+  }
+  .work .card3 h3 {
+      font-size: 0.9rem;
+  }
+  .work .card3 p {
+      font-size: 0.75rem;
+  }
+}

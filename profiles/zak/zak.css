@@ -1,0 +1,228 @@
+/* --- RESET --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif; /* Police propre et moderne */
+    color: #333;
+    line-height: 1.6;
+    background-color: #f9f9f9;
+    padding-top: 30px;
+}
+
+/* --- LAYOUT GÉNÉRAL --- */
+.container {
+    display: flex; /* Met la sidebar et le contenu côte à côte */
+    min-height: 100vh; /* Prend toute la hauteur de l'écran */
+}
+
+/* --- BARRE LATÉRALE (GAUCHE) --- */
+.sidebar {
+    background-color: #1E4D40; /* Le vert foncé de l'image */
+    color: white;
+    width: 35%; /* Largeur de la colonne gauche */
+    min-width: 300px;
+    padding: 50px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Pousse le contact vers le bas */
+}
+
+.profile-container {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* Le cadre en arche pour la photo */
+.img-frame {
+    width: 200px;
+    height: 250px;
+    margin: 0 auto 20px auto;
+    overflow: hidden;
+    /* Création de l'arche */
+    border-top-left-radius: 100px;
+    border-top-right-radius: 100px;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    border: 4px solid rgba(255,255,255,0.2);
+}
+
+.img-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sidebar-name {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.sidebar-role {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    font-weight: 300;
+}
+
+.sidebar-section {
+    margin-bottom: 30px;
+}
+
+.sidebar-section h3 {
+    font-size: 1rem;
+    margin-bottom: 15px;
+    opacity: 0.9;
+}
+
+.sidebar-section p {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    line-height: 1.5;
+}
+
+/* Liens sociaux */
+.social-links {
+    list-style: none;
+    margin-bottom: 30px;
+}
+
+.social-links li {
+    margin-bottom: 10px;
+}
+
+.social-links a {
+    color: white;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.95rem;
+    opacity: 0.8;
+    transition: opacity 0.3s;
+}
+
+.social-links a:hover {
+    opacity: 1;
+}
+
+.social-links span {
+    font-size: 1.2rem; /* La flèche */
+}
+
+.contact-info p {
+    font-size: 0.75rem;
+    margin-top: 15px;
+    opacity: 0.6;
+}
+
+/* --- CONTENU PRINCIPAL (DROITE) --- */
+.main-content {
+    width: 65%; /* Largeur de la colonne droite */
+    background-color: white;
+    padding: 60px 80px;
+    overflow-y: auto; /* Permet de scroller si le contenu est long */
+}
+
+header {
+    margin-bottom: 40px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 400;
+    color: #111;
+}
+
+.highlight {
+    font-weight: 700;
+    color: #1E4D40; /* Rappel du vert */
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: #1E4D40;
+    margin-top: 5px;
+    font-weight: 600;
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background: #ddd;
+    margin: 40px 0;
+}
+
+/* Sections génériques */
+.section h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 20px;
+}
+
+.section p {
+    color: #555;
+    font-size: 1rem;
+}
+
+/* Grille des compétences (Skills) */
+.skills-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.skill-row {
+    display: grid;
+    grid-template-columns: 150px 1fr; /* Colonne gauche fixe, reste flexible */
+    align-items: center;
+}
+
+.skill-label {
+    font-weight: 600;
+    color: #111;
+}
+
+.skill-value {
+    color: #555;
+}
+
+/* Expérience (Timeline simplifiée) */
+.timeline-item {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    margin-bottom: 15px;
+    align-items: baseline;
+}
+
+.year {
+    font-family: monospace;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* --- RESPONSIVE (MOBILE) --- */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column; /* Empile les colonnes verticalement */
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 40px 20px;
+    }
+
+    .main-content {
+        width: 100%;
+        padding: 40px 20px;
+    }
+    
+    .skill-row, .timeline-item {
+        grid-template-columns: 1fr; /* Une seule colonne sur mobile */
+        gap: 5px;
+    }
+}

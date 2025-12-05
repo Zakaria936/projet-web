@@ -1,0 +1,93 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppder" ,sans-serif;
+}
+body {
+    height: 100vh;
+    background: url("../../background-images/trees.jpg") no-repeat center / cover;
+    padding: 70px 5%; /* top 70px, left/right 5% */
+}
+.Contact {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+}
+
+.container {
+    position: relative;
+    height: 100%;
+    background: rgba(255, 255, 255, .4);
+    border-radius: 30px;
+}
+header{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px 5%;
+    display: flex;
+}
+.logo{
+    font-size: 25px;
+    color: #fff;
+text-decoration: none;
+font-weight: 600;
+
+}
+.home {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    gap: 50px;
+    padding: 50px 5% 0;
+    color: #fff;
+}
+.home1 h1{
+    font-size: 55px;
+    line-height: 1;
+}
+.home1 h2{
+    font-size: 32px; 
+}
+.home1 p{
+    margin: 10px 0 20px;
+}
+.home1 .downlooad {
+    display: flex;
+    align-items: center;
+}
+.btn{
+    display: inline-block;
+    padding: 10px 30px;
+    background: #fff;
+    border: 2px solid #fff;
+    border-radius: 40px;
+    box-shadow: 0 0 10px #fff;
+    color: #333;
+    text-decoration: none;
+    font-weight: 500;
+    transition: .5s;
+}
+.btn:hover{
+    background: transparent;
+    box-shadow: none;
+    color: #fff;
+}
+.home-img .img-box{
+    position: relative;
+    bottom: 500px;
+    left: 65%;
+    width: 28vw;
+    height: 28vw;
+    border: 2px solid #fff;
+    border-radius: 50% ;
+    box-shadow: 0 0  20px #fff;
+    overflow: hidden;
+}
+.home-img .img-box img {
+    position: absolute;
+    display: block;
+    width: 100%;
+}

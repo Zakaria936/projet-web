@@ -1,0 +1,213 @@
+:root {
+    /* Font */
+    --main-font: 'Satoshi', 'Satoshi Placeholder', sans-serif;
+    --secondary-font: "Playfair Display", "Times New Roman", serif;
+    
+    /* Font weights */
+    --font-light: 100;
+    --font-regular: 300;
+    --font-bold: 700;
+  
+    /*Text Glow*/
+    --text-glow:
+      0 0 5px rgba(255, 255, 255, 0.35),
+      0 0 10px rgba(255, 255, 255, 0.25),
+      0 0 20px rgba(255, 255, 255, 0.15);
+  
+    /* Colors */
+    --color-background-primary: #f5f5f5;
+    --color-background-secondary: #0b4238;
+    --color-text-primary: rgb(22, 22, 22);;
+    --color-text-secondary: rgb(51, 51, 51);
+    --color-button-text: #f5f5f5;
+  }
+.about-section {
+    max-width: auto;
+    width: 100%;
+    height: 400px;
+    background-color: var(--color-background-primary);
+
+    background-image: url("../background-images/Forest.png");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    padding-top: 30px;
+}
+
+.about_background{
+    padding: 0 2%;
+}
+
+.about-section .main-title {
+    font-size: 2rem;
+    font-weight: var(--font-bold);
+    margin-bottom: 30px;
+    text-transform: capitalize;
+}
+
+.content-wrapper {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+/* Image Handling */
+.image-box {
+    flex: 1; /* Works on Desktop */
+    background-color: var(--color-background-primary);
+    height: 250px;
+    border: 2px solid var(--color-background-secondary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: transparent; /* Hides placeholder text if image loads */
+    min-width: 250px;
+    
+    /* Background Image Settings */
+    background-image: url(../elements-images/licensed-image.jpeg); 
+    background-size: cover; 
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.text-content {
+    flex: 1.5;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 250px; /* Aligns height with image on desktop */
+}
+
+.description-title {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+.description-text {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    color: var(--color-text-secondary);
+}
+
+.button-container {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.read-more-btn {
+    background-color: var(--color-background-secondary);
+    color: var(--color-button-text);
+    padding: 10px 25px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    border: 1px solid #218838;
+    transition: background-color 0.3s ease;
+    white-space: nowrap;
+}
+
+.read-more-btn:hover {
+    background-color: #218838;
+    cursor: pointer;
+}
+
+/* Main_Font_Satoshi */
+/* Regular */
+@font-face {
+    font-family: 'Satoshi';
+    src: url('/Fonts/Satoshi-Regular.woff2') format('woff2'),
+         url('/Fonts/Satoshi-Regular.ttf') format('truetype');
+    font-weight: 100;
+    font-style: normal;
+  }
+  /* Medium */
+  @font-face {
+    font-family: 'Satoshi';
+    src: url('/Fonts/Satoshi-Medium.woff2') format('woff2'),
+         url('/Fonts/Satoshi-Medium.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+  }
+  
+  /* Bold */
+  @font-face {
+    font-family: 'Satoshi';
+    src: url('/Fonts/Satoshi-Bold.woff2') format('woff2'),
+         url('/Fonts/Satoshi-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+  }
+  
+  /* Italic */
+  @font-face {
+    font-family: 'Satoshi';
+    src: url('/Fonts/Satoshi-italic.woff2') format('woff2'),
+         url('/Fonts/Satoshi-italic.ttf') format('truetype');
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  /* ---------- MOBILE RESPONSIVE FIXES ---------- */
+  @media (max-width: 768px) {
+
+    body, html {
+        overflow-x: hidden; /* prevent any horizontal scroll */
+    }
+
+    .about-section {
+        height: auto;
+        padding: 30px 2%; /* smaller padding on sides */
+        box-sizing: border-box;
+    }
+
+    .about_background {
+        padding: 0;
+    }
+
+    .content-wrapper {
+        flex-direction: column; /* stack items */
+        gap: 15px; /* smaller gap */
+        align-items: center; /* center items */
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .image-box {
+        flex: unset; /* remove desktop flex ratios */
+        width: 100%;
+        min-width: unset; /* remove desktop restriction */
+        height: 200px;
+    }
+
+    .text-content {
+        flex: unset; /* remove desktop flex ratios */
+        width: 100%;
+        min-height: unset;
+        box-sizing: border-box;
+    }
+
+    .description-title {
+        font-size: 1.3rem;
+        text-align: center;
+    }
+
+    .description-text {
+        font-size: 1rem;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .button-container {
+        justify-content: center; /* center button */
+        width: 100%;
+    }
+
+    .read-more-btn {
+        width: 100%; /* full width */
+        text-align: center;
+        padding: 12px 0;
+    }
+}

@@ -1,0 +1,135 @@
+:root {
+    /* Font */
+    --main-font: 'Satoshi', 'Satoshi Placeholder', sans-serif;
+    --secondary-font: "Playfair Display", "Times New Roman", serif;
+    
+    /* Font weights */
+    --font-light: 100;
+    --font-regular: 300;
+    --font-bold: 700;
+  
+    /*Text Glow*/
+    --text-glow:
+      0 0 5px rgba(255, 255, 255, 0.35),
+      0 0 10px rgba(255, 255, 255, 0.25),
+      0 0 20px rgba(255, 255, 255, 0.15);
+  
+    /* Colors */
+    --color-background-primary: #f5f5f5;
+    --color-background-secondary: #0b4238;
+    --color-text-primary: rgb(22, 22, 22);;
+    --color-text-secondary: rgb(51, 51, 51);
+    --color-button-text: #f5f5f5;
+  }
+
+
+body {
+    padding-top: 70px;
+    margin: 0;
+    font-family: var(--main-font);
+    background: var(--color-background-primary);
+    background-image: url("../background-images/Forest.png");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+.title{
+  text-align: center;
+  font-size: 2.2rem;
+  margin-bottom: 50px;
+  font-weight: 700;
+  color: #000;
+}
+/* ----- SERVICES ----- */
+.services {
+
+    display: flex;
+    justify-content: center;
+    margin: 40px auto;
+    width: 90%;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 cartes sur la première ligne */
+    gap: 25px;
+       /* centre la grille */
+}
+
+.card {
+    background: var(--color-background-primary);
+    
+    border-radius: 6px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.2);
+    overflow: hidden;
+    text-align: left;
+    width: 100%;
+    border-radius: 6px;
+    overflow: hidden;
+    text-align: left;
+}
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+.card .image {
+    width: 100%;
+    object-fit: cover;
+}
+
+
+
+.card .content {
+    padding: 15px;
+}
+
+.button {
+  display: inline-block;
+  text-decoration: none;
+  background: var(--color-background-secondary);
+  color: var(--color-background-primary);
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-size: 16px;
+  margin-top: 10px;
+  transition: transform 0.7s ease, opacity 0.7s ease, text-shadow 0.6s ease;  
+}
+.button:hover {
+  opacity: .9;
+  transform: scale(0.9);
+  text-shadow: var(--text-glow);
+}
+
+/* Main_Font_Satoshi */
+/* Regular */
+@font-face {
+    font-family: 'Satoshi';
+    src: url('/Fonts/Satoshi-Regular.woff2') format('woff2'),
+         url('/Fonts/Satoshi-Regular.ttf') format('truetype');
+    font-weight: 100;
+    font-style: normal;
+  }
+  /* Medium */
+  @font-face {
+    font-family: 'Satoshi';
+    src: url('/Fonts/Satoshi-Medium.woff2') format('woff2'),
+         url('/Fonts/Satoshi-Medium.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+  }
+  
+  /* Bold */
+  @font-face {
+    font-family: 'Satoshi';
+    src: url('/Fonts/Satoshi-Bold.woff2') format('woff2'),
+         url('/Fonts/Satoshi-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+  }
+  
+  /* Italic */
+  @font-face {
+    font-family: 'Satoshi';
+    src: url('/Fonts/Satoshi-italic.woff2') format('woff2'),
+         url('/Fonts/Satoshi-italic.ttf') format('truetype');
+    font-weight: 400;
+    font-style: italic;
+  }

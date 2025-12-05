@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Css Files -->
+    <link rel="stylesheet" href="styles/navbar.css">
+    <link rel="stylesheet" href="styles/generale.css">
+    <link rel="stylesheet" href="styles/about_us.css">
+    <link rel="stylesheet" href="styles/team_styel.css">
+    <link rel="stylesheet" href="styles/work.css">
+    <link rel="stylesheet" href="styles/contact.css">
+    
+    <title>NerdDevs</title>
+</head>
+
+<body>
+  <header>
+    <div class="navbar">
+      <div class="section1_nav">
+          <a href="index.html" class="site-logo">
+            NerdDevs
+          </a>
+      </div>
+      <div class="section2_nav">
+        <ul class="list_section2">
+          <li><a href="#">
+            Home
+          </a></li>
+          
+          <li><a href="#about_navigation">
+            About
+          </a></li>
+          
+          <li><a href="#work_navigation">
+            Work
+          </a></li>
+
+          <li><a href="#Contact">
+            Contact
+          </a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="accueil" class="accueil">
+      <div class="accueil_background">
+        <div class="section_container">
+          <div class="accueil-left">
+            <div class="course_container">
+              <h1 class="big-text">we build it better</h1> 
+            </div>
+            <p class="sub-text">Our Team Can Create Whatever Project You Need…</p> 
+            <p class="description">We help businesses create reliable and effective sites.</p> 
+            <a href="#about_navigation" class="button">Learn More →</a>
+          </div>
+          
+          <div class="accueil-right">
+            <div class="card" id="card_developer">
+              <h2>Team</h2>
+              <a href="#team_navigation">
+              <img src="elements-images/developer.png">
+              </a>
+              <a id="about_navigation"  href="#team_navigation" class="button2">Discover</a>
+            </div>
+            <div class="card" id="card_laptoop">
+              <h2>Projects</h2>
+              <a href="#work_navigation">
+              <img src="elements-images/laptop.png">
+              </a>
+              <a href="#work_navigation" class="button2">Discover</a>
+            </div>
+          </div>
+        </div>
+    </section>  
+    <section id="about" class="about-section">
+      <div class="about_background">
+        <h2 class="main-title">About us</h2>
+        <div class="content-wrapper">
+            <div class="image-box">
+                Studio Image
+            </div>
+
+            <div class="text-content">
+                <h3 class="description-title">We Are The Best At What We Do, Every Day.</h3>
+                <p class="description-text">
+                    Welcome to Nerd Devs.
+                    We are a dedicated studio of developers and programmers born ready to transform your digital vision into reality.
+                      From complex backend architecture to stunning minimalist design, we build solutions that drive growth. 
+                      With over 100+ projects delivered and a 99% success rate, we combine technical precision with creative freedom to ensure your business stands out.
+                </p>
+                
+                <div id="team_navigation" class="button-container">
+                    <a href="About_us_page.html" class="button2">Read More</a>
+                </div>
+            </div>
+        </div>
+      </div>
+    </section>
+    <section id="team-section" class="team-section">
+      <h2 class="main-title">Our Team</h2>
+      <div class="section-border-top"></div>
+      <div class="slider-container" id="slider">
+          
+          <div class="card" id="card-1">
+              <div class="img-box"><img src="profiles/mohamed ait/Mohamed_ait.jpg" alt="Dev 1"></div>
+              <h3>Mohamed</h3>
+              <p class="role">Web developer</p>
+              <div class="lines"></div>
+              <a href="profiles/mohamed ait/Mohamed_ait.html" class="button2">View Portfolio</a>
+          </div>
+
+          <div class="card" id="card-2">
+              <div class="img-box"><img src="profiles/abdlhamid/abdlhamid.jpg" alt="Dev 2"></div>
+              <h3>Abdelhamid</h3>
+              <p class="role">Backend Engineer</p>
+              <div class="lines"></div>
+              <a href="profiles/abdlhamid/UN CV POUR LA PAGE.html" class="button2">View Portfolio</a>
+          </div>
+
+          <div class="card" id="card-3">
+              <div class="img-box"><img src="profiles/anwar/anwar.png" alt="Dev 3"></div>
+              <h3>Anouar</h3>
+              <p class="role">Full Stack</p>
+              <div class="lines"></div>
+              <a href="profiles/anwar/anwar.html" class="button2">View Portfolio</a>
+          </div>
+
+          <div class="card" id="card-4">
+              <div class="img-box"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=687&q=80" alt="Dev 4"></div>
+              <h3>Zakaria</h3>
+              <p class="role">Web developer</p>
+              <div class="lines"></div>
+              <a href="profiles/zak/zak.html" class="button2">View Portfolio</a>
+          </div>
+
+          <div class="card" id="card-5">
+              <div class="img-box"><img src="profiles/mohamed/Moh.png" alt="Dev 5"></div>
+              <h3>Mohamed</h3>
+              <p class="role">Web developer</p>
+              <div class="lines"></div>
+              <a href="profiles/mohamed/cv.html" class="button2">View Portfolio</a>
+          </div>
+
+      </div>
+
+      <div id="work_navigation" class="dots-container">
+          <button class="dot active" onclick="scrollToCard(0)"></button>
+          <button class="dot" onclick="scrollToCard(1)"></button>
+          <button class="dot" onclick="scrollToCard(2)"></button>
+         
+      </div>
+
+      <div class="section-border-bottom"></div>
+    </section>
+    <script>
+      function scrollToCard(index) {
+        const slider = document.getElementById('slider');
+        const cards = document.querySelectorAll('.team-section .card');
+        const dots = document.querySelectorAll('.team-section .dot');
+
+        // Scroll to the exact left of the target card
+        slider.scrollLeft = cards[index].offsetLeft;
+
+        // Update active dot
+        dots.forEach(dot => dot.classList.remove('active'));
+        dots[index].classList.add('active');
+      }
+    </script>
+    <section id="Work" class="service_background">
+      <h2 class="main-title">Our Work</h2>
+      <div class="work">
+        <div class="work-left">
+          <div class="work_cards">
+            <div class="card3">
+                <div class="image">
+                    <img src="elements-images/site1.png">
+                </div>
+                <div class="content">
+                    <h3>Sustainable Site</h3>
+                    <p>Online marketplace for sustainable and eco-friendly products, featuring a clean UI, smart product filtering, and fast user experience.</p>
+                </div>
+            </div>
+    
+            <div class="card3">
+                <div class="image">
+                    <img src="elements-images/site2.png">
+                </div>
+                <div class="content">
+                    <h3>Food blog Site</h3>
+                    <p>A modern food-blog style website for a professional chef brand with recipe indexing, dynamic categories, and visual storytelling.</p>
+                </div>
+            </div>
+    
+            <div class="card3">
+                <div class="image">
+                    <img src="elements-images/site3.png">
+                </div>
+                <div class="content">
+                    <h3>Coaching Site</h3>
+                    <p>Landing page for a fitness coaching business, featuring a class schedule, subscription module, and integrated client testimonials.</p>
+                </div>
+            </div>
+          </div>
+        </div>
+    
+        <div class="work-right">
+          <a class="button" href="our_wrok.html">Discover More →</a>
+        </div>
+    
+      </div>
+    </section>  
+    <section id="Contact" class="Contact">
+      <div class="footer-container">
+        <div class="footer-top">
+            <div class="footer-info">
+                <p class="lets-talk">Contactez-nous</p>
+                <a href="mailto:hello@pixend.com" class="main-email">NerdDevs@Nerd.com</a>
+                <div class="info-columns">
+                    <div class="info-column">
+                        <h4>Demande d'emploi</h4>
+                        <a href="mailto:apply@pixend.com" class="apply-link"> NerdDevs@Nerd.com</a>
+                    </div>
+                    <div class="info-column">
+                        <h4>Adresse du bureau</h4>
+                        <p>bd de Paris ang. bd Hassan II,<br> 20070 Quartier: Lusitania</p>
+                    </div>
+                    <div class="info-column">
+                        <h4>Numéro de téléphone</h4>
+                        <p>+212 6 57 47 98 05</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-social">
+              <a href="https://x.com" target="_blank">Twitter <span class="arrow-icon">↗</span></a>
+              <a href="https://linkedin.com" target="_blank">LinkedIn <span class="arrow-icon">↗</span></a>
+              <a href="https://instagram.com" target="_blank">Instagram <span class="arrow-icon">↗</span></a>
+              <a href="https://facebook.com" target="_blank">facebook<span class="arrow-icon">↗</span></a>
+            </div>
+        </div>
+    
+        <hr class="footer-divider">
+    
+        <div class="footer-bottom">
+            <div class="footer-logo">NERD DEVS</div>
+            <div>© 2025 NerdDevs. All rights reserved.</div>
+        </div>
+      </div> 
+    </section>
+  </main>
+</body>
+</html>

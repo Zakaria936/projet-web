@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohamed ait alla - Portfolio</title>
+    <style>
+        /* General Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            line-height: 1.6;
+            background-color: #f9f9f9;
+            padding-top: 70px;
+        }
+
+        /* --- CONTAINER STYLES --- */
+        .container {
+            display: flex;
+            max-width: 1200px;
+            margin: 40px auto;
+            background: #fff;
+            min-height: 90vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            border-radius: 30px; 
+            overflow: hidden; 
+        }
+
+        /* --- Left Sidebar Styles --- */
+        aside.sidebar {
+            width: 35%;
+            background-color: #2C5F51; /* Dark Green */
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            color: #ffffff;
+        }
+
+        .profile-photo {
+            width: 100%;
+            height: 250px; 
+            border-radius: 25px; 
+            margin-bottom: 25px;
+            display: block;
+            object-fit: cover; 
+            object-position: center;
+        }
+
+        .profile-name {
+            font-size: 3rem; 
+            font-weight: bold;
+            line-height: 1.1;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+        }
+
+        .profile-roles {
+            font-size: 1.1rem;
+            font-weight: normal;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .sidebar-section {
+            margin-bottom: 30px;
+        }
+
+        .sidebar-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-weight: normal;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            padding-bottom: 5px;
+            display: inline-block;
+        }
+
+        .vision-text {
+            font-size: 1rem;
+            line-height: 1.5;
+            opacity: 0.9;
+        }
+
+        .social-links {
+            list-style: none;
+            margin-top: auto; 
+        }
+
+        .social-links li {
+            margin-bottom: 12px;
+        }
+
+        .social-links a {
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: opacity 0.3s;
+        }
+
+        .social-links a:hover {
+            opacity: 0.7;
+        }
+
+        /* --- Right Content Styles --- */
+        main.content {
+            width: 65%;
+            padding: 50px 60px;
+        }
+
+        header {
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #555;
+            font-weight: normal;
+        }
+
+        section {
+            margin-bottom: 40px;
+        }
+
+        section h2 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        /* The grey placeholder lines (Only used in 'About' now) */
+        .content-lines {
+            border-bottom: 1px solid #ccc;
+            margin-bottom: 15px;
+            padding-bottom: 20px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 15px 30px;
+            align-items: baseline;
+        }
+
+        .skill-category {
+            font-weight: bold;
+            min-width: 100px;
+        }
+
+        /* --- NEW STYLES FOR LIST ITEMS (Cards) --- */
+        .item-card {
+            margin-bottom: 25px;
+            padding-left: 15px;
+            border-left: 3px solid #2C5F51; /* Matches your green theme */
+        }
+
+        .item-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #222;
+        }
+
+        .item-subtitle {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 5px;
+            font-style: italic;
+        }
+
+        .item-description {
+            font-size: 0.95rem;
+            color: #444;
+            margin-bottom: 8px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                margin: 20px;
+                min-height: auto;
+            }
+            aside.sidebar, main.content {
+                width: 100%;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../../styles/contact.css">
+    <link rel="stylesheet" href="../../styles/navbar.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+          <div class="section1_nav">
+              <a href="../../index.html" class="site-logo">
+                NerdDevs
+              </a>
+          </div>
+          <div class="section2_nav">
+            <ul class="list_section2">
+              <li><a href="../../index.html">
+                Home
+              </a></li>
+              
+              <li><a href="../../About_us_page.html">
+                About
+              </a></li>
+              
+              <li><a href="../../our_wrok.html">
+                Work
+              </a></li>
+    
+              <li><a href="#Contact">
+                Contact
+              </a></li>
+            </ul>
+          </div>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <aside class="sidebar">
+            <img src="Mohamed_ait.jpg" alt="Profile Photo" class="profile-photo">
+
+            <div>
+                <div class="profile-name">mohamed ait alla</div>
+                <div class="profile-roles">Developer / Student / Editor / Designer</div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Vision</h3>
+                <p class="vision-text">
+                    To grow as a Python backend developer in Software Development and AI, creating intelligent and useful applications while continuously learning and contributing to the tech community.
+                </p>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Socials</h3>
+                <ul class="social-links">
+                    <li><a href="#">Twitter ↗</a></li>
+                    <li><a href="#">LinkedIn ↗</a></li>
+                    <li><a href="#">Instagram ↗</a></li>
+                    <li><a href="#">Facebook ↗</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="content">
+            
+            <header>
+                <h1>Hello, I'm Mohamed ait alla</h1> 
+                <div class="subtitle">Web developer</div>
+            </header>
+
+            <section id="about">
+                <h2>• About me :</h2>
+                <div>
+                    <p>
+                        I am a versatile Web Developer with a strong focus on Backend technologies. I specialize in building logic-driven applications using Python, while also maintaining a solid grasp of Front-end fundamentals like HTML, CSS, and JavaScript. I enjoy working in Linux environments and collaborating with teams to turn ideas into functional, clean code. My goal is to develop scalable solutions that make a real impact.
+                    </p>
+                </div>
+            </section>
+
+            <section id="skills">
+                <h2>• Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-category">Front-end :</div>
+                    <div>Html - Css - Js</div>
+
+                    <div class="skill-category">Back-end :</div>
+                    <div>Python</div>
+
+                    <div class="skill-category">Tools :</div>
+                    <div>Git , Linux , Vscode</div>
+
+                    <div class="skill-category">Soft skills :</div>
+                    <div>Teamwork , Communication</div>
+                </div>
+            </section>
+
+            <section id="experiences">
+                <h2>• Experiences :</h2>
+                
+                <div class="item-card">
+                    <div class="item-title">The Freelancer (Web Dev Focus)</div>
+                    <div class="item-subtitle">Freelance Web Developer | Self-employed | Jan 2023 – Dec 2023</div>
+                    <p class="item-description">
+                        Designed and built responsive websites for local businesses using HTML, CSS, and JavaScript. Managed client requirements and website deployment on Linux servers.
+                    </p>
+                </div>
+            </section>
+
+            <section id="projects">
+                <h2>• Projects</h2>
+
+                <div class="item-card">
+                    <div class="item-title">E-Commerce Backend System</div>
+                    <p class="item-description">
+                        A complete backend system for an online store. Handles user authentication (JWT), product inventory management, and secure payment processing integration.
+                    </p>
+                </div>
+
+                <div class="item-card">
+                    <div class="item-title">AI Emotion Detector</div>
+                    <p class="item-description">
+                        Built a web application that takes user text input and uses Natural Language Processing (NLP) to detect if the emotion is positive, negative, or neutral.
+                    </p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+    <div id="Contact" class="Contact">
+        <div class="footer-container">
+          <div class="footer-top">
+              <div class="footer-info">
+                  <p class="lets-talk">Contactez-nous</p>
+                  <a href="mailto:hello@pixend.com" class="main-email">NerdDevs@Nerd.com</a>
+                  <div class="info-columns">
+                      <div class="info-column">
+                          <h4>Demande d'emploi</h4>
+                          <a href="mailto:apply@pixend.com" class="apply-link"> NerdDevs@Nerd.com</a>
+                      </div>
+                      <div class="info-column">
+                          <h4>Adresse du bureau</h4>
+                          <p>bd de Paris ang. bd Hassan II,<br> 20070 Quartier: Lusitania</p>
+                      </div>
+                      <div class="info-column">
+                          <h4>Numéro de téléphone</h4>
+                          <p>+212 6 57 47 98 05</p>
+                      </div>
+                  </div>
+              </div>
+              <div class="footer-social">
+                <a href="https://x.com" target="_blank">Twitter <span class="arrow-icon">↗</span></a>
+                <a href="https://linkedin.com" target="_blank">LinkedIn <span class="arrow-icon">↗</span></a>
+                <a href="https://instagram.com" target="_blank">Instagram <span class="arrow-icon">↗</span></a>
+                <a href="https://facebook.com" target="_blank">facebook<span class="arrow-icon">↗</span></a>
+              </div>
+          </div>
+      
+          <hr class="footer-divider">
+      
+          <div class="footer-bottom">
+              <div class="footer-logo">NERD DEVS</div>
+              <div>© 2025 NerdDevs. All rights reserved.</div>
+          </div>
+        </div> 
+    </div>
+</body>
+</html>

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nerd Devs - À Propos & Équipe</title>
+    <link rel="stylesheet" href="styles/navbar.css">
+    <link rel="stylesheet" href="styles/contact.css">
+    
+    <style>
+        /* --- 1. RESET & STYLE GLOBAL --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif; /* Police du projet */
+            background-color: #ffffff;
+            color: #000000;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 70px 20px;
+        }
+
+        /* --- 2. SECTION ÉQUIPE (FLIP CARDS) --- */
+        .developer-section {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .developer-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 50px;
+            font-weight: 700;
+            color: #000;
+        }
+
+        .developer-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap; /* Adaptation mobile */
+        }
+
+        /* Structure de la carte 3D */
+        .developer-card {
+            background-color: transparent;
+            width: 200px;
+            height: 280px;
+            perspective: 1000px; /* Effet de profondeur */
+        }
+
+        .developer-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        /* Action au survol : Retournement */
+        .developer-card:hover .developer-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .developer-card-front, .developer-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .developer-card-front {
+            background-color: #f4f4f9;
+        }
+
+        .developer-card-front img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .developer-card-back {
+            background-color: #1f4c34; /* VERT DU THÈME */
+            color: white;
+            transform: rotateY(180deg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .developer-card-back h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .developer-card-back p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* --- 3. SECTION STATISTIQUES (COMPTEURS) --- */
+        .stats-section {
+            display: flex;
+            justify-content: space-around;
+            padding: 60px 20px;
+            background-color: #f9f9f9;
+            border-radius: 16px;
+            margin-bottom: 80px;
+            flex-wrap: wrap;
+            gap: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+        }
+
+        .stat-item {
+            text-align: center;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .stat-title {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 15px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-value {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #000;
+        }
+
+        .plus-sign {
+            color: #1f4c34; /* Accent Vert */
+        }
+
+        /* --- 4. SECTION DESCRIPTION (STUDIO) --- */
+        .content-section {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .description-column {
+            flex: 1;
+        }
+
+        .description-column h2 {
+            font-size: 2.5rem;
+            color: #000;
+            margin-bottom: 25px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .description-column p {
+            font-size: 1.1rem;
+            color: #444;
+            margin-bottom: 20px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 12px 30px;
+            background-color: #1f4c34; /* Bouton Vert */
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 6px;
+            transition: background 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: #163625;
+        }
+
+        .photo-column {
+            flex: 1;
+            height: 400px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .photo-column img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- RESPONSIVE (MOBILE) --- */
+        @media (max-width: 768px) {
+            .content-section {
+                flex-direction: column-reverse; /* L'image passe au-dessus ou en dessous */
+            }
+
+            .description-column {
+                text-align: center;
+            }
+
+            .photo-column {
+                width: 100%;
+                height: 250px;
+            }
+
+            .stats-section {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="section1_nav">
+                <a href="index.html" class="site-logo">
+                    NerdDevs
+                </a>
+            </div>
+            <div class="section2_nav">
+                <ul class="list_section2">
+                <li><a href="index.html">
+                    Home
+                </a></li>
+                
+                <li><a href="About_us_page.html">
+                    About
+                </a></li>
+                
+                <li><a href="our_wrok.html">
+                    Work
+                </a></li>
+
+                <li><a href="#Contact">
+                    Contact
+                </a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+<div class="container">
+
+    <section class="developer-section">
+        <h2>Our Team of Experts</h2>
+        <div class="developer-container">
+        <a href="profiles/mohamed ait/Mohamed_ait.html">   
+            <div class="developer-card">
+                <div class="developer-card-inner">
+                    <div class="developer-card-front">
+                        <img src="profiles/mohamed ait/Mohamed_ait.jpg" alt="Mohamed">
+                    </div>
+                    <div class="developer-card-back">
+                        <h3>Mohamed</h3>
+                        <p>Web developer</p>
+                    </div>
+                </div>
+            </div>
+        </a>
+        <a href="profiles/anwar/anwar.html">    
+            <div class="developer-card">
+                <div class="developer-card-inner">
+                    <div class="developer-card-front">
+                        <img src="profiles/anwar/anwar.png" alt="Anwar">
+                    </div>
+                    <div class="developer-card-back">
+                        <h3>Anwar</h3>
+                        <p>Full Stack</p>
+                    </div>
+                </div>
+            </div>
+        </a>
+        <a href="profiles/abdlhamid/UN CV POUR LA PAGE.html">
+            <div class="developer-card">
+                <div class="developer-card-inner">
+                    <div class="developer-card-front">
+                        <img src="profiles/abdlhamid/abdlhamid.jpg" alt="abdlhamid">
+                    </div>
+                    <div class="developer-card-back">
+                        <h3>Abdlhamid</h3>
+                        <p>Backend Engineer</p>
+                    </div>
+                </div>
+            </div>
+        </a>
+        <a href="profiles/zak/zak.html">
+            <div class="developer-card">
+                <div class="developer-card-inner">
+                    <div class="developer-card-front">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=687&q=80" alt="Zakaria">
+                    </div>
+                    <div class="developer-card-back">
+                        <h3>Zakaria</h3>
+                        <p>Web developer</p>
+                    </div>
+                </div>
+            </div>
+        </a>
+        <a href="profiles/mohamed/cv.html">
+            <div class="developer-card">
+                <div class="developer-card-inner">
+                    <div class="developer-card-front">
+                        <img src="profiles/mohamed/Moh.png" alt="Mohamed">
+                    </div>
+                    <div class="developer-card-back">
+                        <h3>Mohamed</h3>
+                        <p>Web developer</p>
+                    </div>
+                </div>
+            </div>
+        </a>
+
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="stat-item">
+            <div class="stat-title">Delivered Projects</div>
+            <div class="stat-value">
+                <span class="plus-sign">+</span><span class="counter" data-target="100">0</span>
+            </div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-title">Satisfaction Rate</div>
+            <div class="stat-value">
+                <span class="counter" data-target="99">0</span>%
+            </div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-title">Visitors / Month</div>
+            <div class="stat-value">
+                <span class="plus-sign">+</span><span class="counter" data-target="10">0</span> k
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="description-column">
+            <h2>Nerd Devs: Born Ready.</h2>
+            <p>
+                Nerd Devs is much more than a web agency. We are a collective of passionate developers, obsessed with code quality and innovation. With over 100 successful projects under our belt, we transform complex technical challenges into elegant, high-performing digital solutions.
+            </p>
+            <p>
+                Whether you need a single developer to tackle a specific task, or want the full power of the Nerd Devs studio to bring your entire project to life, we’ve got you covered. From sleek, minimalist designs to robust backend architectures, we deliver excellence at every step.
+            </p>
+            <p>
+                We don’t just build websites or apps, we craft experiences. Every line of code, every pixel, every interaction is carefully designed to exceed expectations. Partner with Nerd Devs, and let’s turn your vision into reality.
+            </p>
+        </div>
+        <div class="photo-column">
+            <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=800&auto=format&fit=crop&q=60" alt="Nerd Devs Studio">
+        </div>
+    </section>
+</div>
+<section id="Contact" class="Contact">
+    <div class="footer-container">
+      <div class="footer-top">
+          <div class="footer-info">
+              <p class="lets-talk">Contactez-nous</p>
+              <a href="mailto:hello@pixend.com" class="main-email">NerdDevs@Nerd.com</a>
+              <div class="info-columns">
+                  <div class="info-column">
+                      <h4>Demande d'emploi</h4>
+                      <a href="mailto:apply@pixend.com" class="apply-link"> NerdDevs@Nerd.com</a>
+                  </div>
+                  <div class="info-column">
+                      <h4>Adresse du bureau</h4>
+                      <p>bd de Paris ang. bd Hassan II,<br> 20070 Quartier: Lusitania</p>
+                  </div>
+                  <div class="info-column">
+                      <h4>Numéro de téléphone</h4>
+                      <p>+212 6 57 47 98 05</p>
+                  </div>
+              </div>
+          </div>
+          <div class="footer-social">
+            <a href="https://x.com" target="_blank">Twitter <span class="arrow-icon">↗</span></a>
+            <a href="https://linkedin.com" target="_blank">LinkedIn <span class="arrow-icon">↗</span></a>
+            <a href="https://instagram.com" target="_blank">Instagram <span class="arrow-icon">↗</span></a>
+            <a href="https://facebook.com" target="_blank">facebook<span class="arrow-icon">↗</span></a>
+          </div>
+      </div>
+  
+      <hr class="footer-divider">
+  
+      <div class="footer-bottom">
+          <div class="footer-logo">NERD DEVS</div>
+          <div>© 2025 NerdDevs. All rights reserved.</div>
+      </div>
+    </div> 
+</section>
+
+<script>
+    // --- SCRIPT D'ANIMATION DES COMPTEURS ---
+    document.addEventListener('DOMContentLoaded', () => {
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200; // Vitesse de l'animation
+
+        const startCounters = () => {
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const inc = target / speed;
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 20);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        };
+
+        startCounters();
+    });
+</script>
+
+</body>
+</html>
